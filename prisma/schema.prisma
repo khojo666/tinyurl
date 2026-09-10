@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Link {
+  id           String   @id @default(cuid())
+  originalUrl  String
+  shortSlug    String   @unique
+  isCustomSlug Boolean  @default(false)
+  clickCount   Int      @default(0)
+  createdAt    DateTime @default(now())
+  isActive     Boolean  @default(true)
+}
