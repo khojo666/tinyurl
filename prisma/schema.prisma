@@ -16,3 +16,8 @@ model Link {
   createdAt    DateTime @default(now())
   isActive     Boolean  @default(true)
 }
+
+model ShortenLimit {
+  key String @id
+  hits DateTime[] @db.Timestamptz(3)
+}
